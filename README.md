@@ -280,6 +280,27 @@ Response
 <br>
 <br>
 
+<!-- QA_RETRIEVAL_BENCHMARK_START -->
+## QA 검색 전략과 성능 평가 (TF-IDF · BM25 · Top-K)
+
+BERT 기반 QA에서 검색한 문맥의 품질이 최종 답변 정확도에 미치는 영향을 평가하고, TF-IDF·BM25와 Top-1·2·3·5·10을 비교했습니다.
+
+| 검색 방식 | Top-1 EM | Top-2 EM | Top-3 EM | Top-5 EM | Top-10 EM |
+|---|---:|---:|---:|---:|---:|
+| TF-IDF | 58.0% | 65.5% | **68.0%** | **68.5%** | 67.5% |
+| BM25 | 61.5% | 65.5% | 67.5% | 67.5% | 67.5% |
+
+- **최고 관측 정확도:** TF-IDF Top-5, EM 68.5%.
+- **효율적인 선택:** TF-IDF Top-3, EM 68.0% / 정답 문단 Recall@3 95.0%.
+- **선택 근거:** Top-5 대비 EM은 0.5%p 낮지만 평균 모델 추론 횟수는 약 36.4% 적고, 추론시간 **추정치**는 약 35.5% 짧음.
+
+평가는 **KorQuAD 200문항**, **정답 문서 내부 검색**, **공개 KorQuAD Fine-tuned BERT**를 이용했습니다. 원본 앱 코드는 TF-IDF Top-1이고, BM25/Top-K 비교는 별도 평가 코드로 제공됩니다. EM/F1은 공식 KorQuAD 점수가 아닙니다.
+
+- [전체 문제 해결 과정과 기술 분석](docs/qa-retrieval-benchmark.md)
+- [평가 Python 코드 및 재현 방법](experiments/qa-retrieval/README.md)
+- [200문항 전체 요약 결과(JSON)](experiments/qa-retrieval/results/qa_article_topk_200_summary.json)
+<!-- QA_RETRIEVAL_BENCHMARK_END -->
+
 ## Reference
 
 - [BERT](https://arxiv.org/abs/1810.04805)
