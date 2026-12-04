@@ -1,0 +1,104 @@
+{
+  "experiment": "WikiChatbot QA retrieval benchmark: Count, TF-IDF, BM25, Top-1 and Top-3",
+  "provenance": "Benchmark command output, sampled 200 KorQuAD questions; Count from v3 and other modes from v4",
+  "model": "sangrimlee/bert-base-multilingual-cased-korquad",
+  "data": "KorQuAD 1.0 dev",
+  "scope": "article; correct source article is known; no live Wikipedia retrieval",
+  "n_questions": 200,
+  "n_articles": 84,
+  "sample_seed": 42,
+  "device": "mps",
+  "scoring": "approximate normalized whitespace EM/F1, not official KorQuAD scorer",
+  "methods": {
+    "gold": {
+      "em_percent": 71.5,
+      "f1": 79.28,
+      "gold_context_in_top_k_percent": 100,
+      "selected_gold_context_percent": 100,
+      "avg_model_calls_per_question": 1,
+      "avg_latency_ms_per_question": 23.88,
+      "p95_latency_ms_per_question": 31.89
+    },
+    "count": {
+      "em_percent": 56.5,
+      "f1": 63.52,
+      "gold_context_in_top_k_percent": 75.5,
+      "selected_gold_context_percent": 75.5,
+      "avg_model_calls_per_question": 1,
+      "avg_latency_ms_per_question": 26.04,
+      "p95_latency_ms_per_question": 41.57
+    },
+    "tfidf": {
+      "em_percent": 58,
+      "f1": 64.62,
+      "gold_context_in_top_k_percent": 78,
+      "selected_gold_context_percent": 78,
+      "avg_model_calls_per_question": 1,
+      "avg_latency_ms_per_question": 21.57,
+      "p95_latency_ms_per_question": 30.85
+    },
+    "bm25": {
+      "em_percent": 61.5,
+      "f1": 68.45,
+      "gold_context_in_top_k_percent": 83,
+      "selected_gold_context_percent": 83,
+      "avg_model_calls_per_question": 1,
+      "avg_latency_ms_per_question": 21.62,
+      "p95_latency_ms_per_question": 31.3
+    },
+    "tfidf_top3": {
+      "em_percent": 68,
+      "f1": 75.45,
+      "gold_context_in_top_k_percent": 95,
+      "selected_gold_context_percent": 92,
+      "avg_model_calls_per_question": 2.85,
+      "avg_latency_ms_per_question": 63.54,
+      "p95_latency_ms_per_question": 92.98
+    },
+    "bm25_top3": {
+      "em_percent": 67.5,
+      "f1": 74.95,
+      "gold_context_in_top_k_percent": 95,
+      "selected_gold_context_percent": 92,
+      "avg_model_calls_per_question": 2.85,
+      "avg_latency_ms_per_question": 63.84,
+      "p95_latency_ms_per_question": 91.42
+    }
+  },
+  "paired": {
+    "tfidf_vs_count": {
+      "new_only_correct": 5,
+      "baseline_only_correct": 2,
+      "net_correct_questions": 3
+    },
+    "bm25_vs_tfidf": {
+      "new_only_correct": 7,
+      "baseline_only_correct": 0,
+      "net_correct_questions": 7
+    },
+    "tfidf_top3_vs_tfidf": {
+      "new_only_correct": 21,
+      "baseline_only_correct": 1,
+      "net_correct_questions": 20
+    },
+    "bm25_top3_vs_bm25": {
+      "new_only_correct": 13,
+      "baseline_only_correct": 1,
+      "net_correct_questions": 12
+    },
+    "bm25_top3_vs_tfidf_top3": {
+      "new_only_correct": 0,
+      "baseline_only_correct": 1,
+      "net_correct_questions": -1
+    }
+  },
+  "important_limitations": [
+    "Benchmark uses public KorQuAD fine-tuned BERT rather than project-specific result_v2 weights",
+    "TF-IDF corpus fit in benchmark differs from app.py pairwise fit",
+    "Gold source article known; live Wikipedia document lookup not measured",
+    "Top-3 answer selection uses uncalibrated start/end raw logits",
+    "Count timing comes from a separate run; cross-run latency comparisons need caution",
+    "Same 200-question set used to compare methods; independent validation is recommended",
+    "Per-question v4 JSON is incorporated from the local evaluation output when prepare_github_commit.py is run"
+  ]
+}

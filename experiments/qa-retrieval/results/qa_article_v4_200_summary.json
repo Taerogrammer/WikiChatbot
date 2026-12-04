@@ -1,0 +1,151 @@
+{
+  "model": "sangrimlee/bert-base-multilingual-cased-korquad",
+  "question_count": 200,
+  "article_count": 84,
+  "sample_seed": 42,
+  "retrieval_scope": "article",
+  "device": "mps",
+  "results": {
+    "gold": {
+      "em_percent": 71.5,
+      "f1_percent": 79.28,
+      "gold_context_in_top_k_percent": 100.0,
+      "selected_gold_context_percent": 100.0,
+      "avg_model_calls_per_question": 1.0,
+      "avg_latency_ms_per_question": 23.88,
+      "p95_latency_ms_per_question": 31.89
+    },
+    "tfidf": {
+      "em_percent": 58.0,
+      "f1_percent": 64.62,
+      "gold_context_in_top_k_percent": 78.0,
+      "selected_gold_context_percent": 78.0,
+      "avg_model_calls_per_question": 1.0,
+      "avg_latency_ms_per_question": 21.57,
+      "p95_latency_ms_per_question": 30.85
+    },
+    "bm25": {
+      "em_percent": 61.5,
+      "f1_percent": 68.45,
+      "gold_context_in_top_k_percent": 83.0,
+      "selected_gold_context_percent": 83.0,
+      "avg_model_calls_per_question": 1.0,
+      "avg_latency_ms_per_question": 21.62,
+      "p95_latency_ms_per_question": 31.3
+    },
+    "tfidf_top3": {
+      "em_percent": 68.0,
+      "f1_percent": 75.45,
+      "gold_context_in_top_k_percent": 95.0,
+      "selected_gold_context_percent": 92.0,
+      "avg_model_calls_per_question": 2.85,
+      "avg_latency_ms_per_question": 63.54,
+      "p95_latency_ms_per_question": 92.98
+    },
+    "bm25_top3": {
+      "em_percent": 67.5,
+      "f1_percent": 74.95,
+      "gold_context_in_top_k_percent": 95.0,
+      "selected_gold_context_percent": 92.0,
+      "avg_model_calls_per_question": 2.85,
+      "avg_latency_ms_per_question": 63.84,
+      "p95_latency_ms_per_question": 91.42
+    }
+  },
+  "paired_comparisons": {
+    "bm25_vs_tfidf": {
+      "new": "bm25",
+      "baseline": "tfidf",
+      "both_correct": 116,
+      "new_only_correct": 7,
+      "baseline_only_correct": 0,
+      "both_wrong": 77,
+      "net_correct_questions": 7,
+      "examples_new_better": [
+        "6584295-60-1",
+        "6135555-1-1",
+        "6526255-3-0",
+        "6527927-6-0",
+        "6543283-1-0",
+        "6506170-1-2",
+        "6209243-2-0"
+      ],
+      "examples_new_worse": []
+    },
+    "tfidf_top3_vs_tfidf": {
+      "new": "tfidf_top3",
+      "baseline": "tfidf",
+      "both_correct": 115,
+      "new_only_correct": 21,
+      "baseline_only_correct": 1,
+      "both_wrong": 63,
+      "net_correct_questions": 20,
+      "examples_new_better": [
+        "6584295-60-1",
+        "6409327-3-0",
+        "6135555-1-1",
+        "6526255-0-2",
+        "6657003-1-0",
+        "6535633-1-0",
+        "5912341-6-0",
+        "6526255-3-0",
+        "6602838-1-1",
+        "6527927-6-0",
+        "5781847-4-0",
+        "6546030-1-0",
+        "6547962-22-1",
+        "6541263-2-0",
+        "6541931-0-2",
+        "6543283-1-0",
+        "6485529-0-1",
+        "6488411-37-0",
+        "6506170-1-2",
+        "6209243-2-0"
+      ],
+      "examples_new_worse": [
+        "6501921-1-1"
+      ]
+    },
+    "bm25_top3_vs_bm25": {
+      "new": "bm25_top3",
+      "baseline": "bm25",
+      "both_correct": 122,
+      "new_only_correct": 13,
+      "baseline_only_correct": 1,
+      "both_wrong": 64,
+      "net_correct_questions": 12,
+      "examples_new_better": [
+        "6409327-3-0",
+        "6526255-0-2",
+        "6657003-1-0",
+        "5912341-6-0",
+        "6602838-1-1",
+        "5781847-4-0",
+        "6546030-1-0",
+        "6547962-22-1",
+        "6541263-2-0",
+        "6541931-0-2",
+        "6485529-0-1",
+        "6488411-37-0",
+        "6488411-1-2"
+      ],
+      "examples_new_worse": [
+        "6501921-1-1"
+      ]
+    },
+    "bm25_top3_vs_tfidf_top3": {
+      "new": "bm25_top3",
+      "baseline": "tfidf_top3",
+      "both_correct": 135,
+      "new_only_correct": 0,
+      "baseline_only_correct": 1,
+      "both_wrong": 64,
+      "net_correct_questions": -1,
+      "examples_new_better": [],
+      "examples_new_worse": [
+        "6535633-1-0"
+      ]
+    }
+  },
+  "note": "Public checkpoint; not original. Approximate whitespace EM/F1; not official KorQuAD. Top3 uses uncalibrated max raw span logits; do not assume top3 always improves."
+}

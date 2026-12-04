@@ -1,0 +1,6 @@
+# Python local environment and cache
+.venv/
+__pycache__/
+*.pyc
+data/
+# Keep benchmark JSON under results/ tracked for reproducibility
